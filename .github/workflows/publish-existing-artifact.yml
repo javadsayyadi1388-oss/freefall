@@ -1,0 +1,24 @@
+name: Publish existing Freefall artifact
+on:
+  push:
+    paths: ['.github/workflows/publish-existing-artifact.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: freefall-app-windows
+          run-id: 52309244974
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+      - run: ls -R dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v0.1.0
+          name: Freefall Windows app-v0.1.0
+          target_commitish: windows-desktop-ui
+          files: dist/**
